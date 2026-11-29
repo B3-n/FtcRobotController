@@ -5,15 +5,24 @@ import com.arcrobotics.ftclib.hardware.motors.MotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.opencv.video.TrackerNano_Params;
+
+import OpModes.TurretTesting;
 import Utils.Constants;
-import Utils.PIDController;
+import Utils.TurnPID;
 
 public class Turret extends SubsystemBase {
     Motor Flywheel;
 
+    Motor Turret;
+
     HardwareMap m_hardwareMap;
 
     public static double realVelo;
+
+    public static double turTest;
+
+    public static double turrTest;
 
     private static final double TICKS_PER_REV = 28.0;
     private static final double MAX_RPM = 6000.0;
@@ -26,7 +35,7 @@ public class Turret extends SubsystemBase {
         Flywheel = new MotorEx(m_hardwareMap, "Flywheel", TICKS_PER_REV, MAX_RPM);
         Flywheel.setRunMode(Motor.RunMode.VelocityControl);
         Flywheel.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
-        Flywheel.setVeloCoefficients(Constants.Turret.kP, Constants.Turret.kI, Constants.Turret.kD);
+        Flywheel.setVeloCoefficients(Constants.Flywheel.kP, Constants.Flywheel.kI, Constants.Flywheel.kD);
     }
 
     double flyS;
@@ -36,13 +45,45 @@ public class Turret extends SubsystemBase {
         Flywheel.set(flyS);
     }
 
-    @Override
+    /*@Override
     public void periodic() {
         realVelo = Flywheel.getCorrectedVelocity();
-    }
+    }*/
 
     public void stopFlywheel() {
         Flywheel.stopMotor();
+    }
+
+    TurnPID TurretPID = new TurnPID(Constants.Turret.kP, Constants.Turret.kI, Constants.Turret.kD);
+
+    public void initTurret() {
+        Turret = new MotorEx(m_hardwareMap, "Turret", Motor.GoBILDA.RPM_312);
+        Turret.setRunMode(Motor.RunMode.RawPower);
+        Turret.stopAndResetEncoder();
+    }
+
+    ElapsedTime tTime = new ElapsedTime();
+
+    double out;
+
+    public void spinTurret(double desired) {
+        double currentTurret = Turret.getCurrentPosition() * (2 * Math.PI) / (537.7 * 2.5);
+        double desiredRad = desired * Math.PI / 180;
+        out = TurretPID.calculate(desiredRad, currentTurret, tTime);
+        out = out * 100;
+        out = Math.min(1, out);
+        out = Math.max(-1, out);
+        Turret.set(out);
+    }
+
+    @Override
+    public void periodic() {
+        turTest = Turret.getCurrentPosition() * 360 / (537.7 * 2.5);
+        turrTest = out;
+    }
+
+    public void stopTurret() {
+        Turret.stopMotor();
     }
 }
 

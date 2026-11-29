@@ -14,6 +14,15 @@ public class Constants {
 
     @Config
     public static class Turret {
+        public static double targetPos = 0.0;
+
+        public static double kP = 1;
+        public static double kI = 0.0;
+        public static double kD = 0.0;
+    }
+
+    @Config
+    public static class Flywheel {
         public static double kP = 0.001;
         public static double kI = 0.0;
         public static double kD = 0.0;

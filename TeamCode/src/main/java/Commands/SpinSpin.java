@@ -10,7 +10,6 @@ public class SpinSpin extends CommandBase {
 
     public SpinSpin(Turret turret) {
         m_turret = turret;
-        addRequirements(turret);
     }
 
     @Override

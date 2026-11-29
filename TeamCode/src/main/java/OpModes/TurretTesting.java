@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import Commands.SpinSpin;
+import Commands.TurretSpin;
 import Subsystems.Turret;
 import Utils.Constants;
 
@@ -23,7 +24,16 @@ public class TurretTesting extends LinearOpMode {
         FtcDashboard dashboard = FtcDashboard.getInstance();
 
         turret = new Turret(hardwareMap);
-        turret.initFlywheel();
+        //turret.initFlywheel();
+        turret.initTurret();
+
+        new Trigger(() -> gamepad1.dpad_left)
+                .whileActiveContinuous(new TurretSpin(turret))
+                .whenActive(new InstantCommand(() -> Constants.Turret.targetPos -= 1));
+
+        new Trigger(() -> gamepad1.dpad_right)
+                .whileActiveContinuous(new TurretSpin(turret))
+                .whenActive(new InstantCommand(() -> Constants.Turret.targetPos += 1));
 
         new Trigger(() -> gamepad1.right_trigger > 0.1)
                 .whileActiveContinuous(new SpinSpin(turret));
@@ -39,8 +49,11 @@ public class TurretTesting extends LinearOpMode {
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
-            packet.put("TARGET RPS: ", Constants.Speeds.flyWheelSpeed);
-            packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
+            //packet.put("TARGET RPS: ", Constants.Speeds.flyWheelSpeed);
+            //packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
+            packet.put("Current Position: ", Turret.turTest);
+            packet.put("Target Position: ", Constants.Turret.targetPos);
+            packet.put("Output Power: ", Turret.turrTest);
             dashboard.sendTelemetryPacket(packet);
         }
 
