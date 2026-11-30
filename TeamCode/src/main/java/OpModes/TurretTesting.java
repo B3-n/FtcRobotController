@@ -24,7 +24,7 @@ public class TurretTesting extends LinearOpMode {
         FtcDashboard dashboard = FtcDashboard.getInstance();
 
         turret = new Turret(hardwareMap);
-        //turret.initFlywheel();
+        turret.initFlywheel();
         turret.initTurret();
 
         new Trigger(() -> gamepad1.dpad_left)
@@ -49,11 +49,11 @@ public class TurretTesting extends LinearOpMode {
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
-            //packet.put("TARGET RPS: ", Constants.Speeds.flyWheelSpeed);
-            //packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
-            packet.put("Current Position: ", Turret.turTest);
-            packet.put("Target Position: ", Constants.Turret.targetPos);
-            packet.put("Output Power: ", Turret.turrTest);
+            packet.put("TARGET RPS: ", Constants.Speeds.flyWheelSpeed);
+            packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
+            //packet.put("Current Position: ", Turret.turTest);
+            //packet.put("Target Position: ", Constants.Turret.targetPos);
+            //packet.put("Output Power: ", Turret.turrTest);
             dashboard.sendTelemetryPacket(packet);
         }
 

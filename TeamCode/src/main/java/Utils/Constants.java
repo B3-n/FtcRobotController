@@ -9,14 +9,14 @@ public class Constants {
     public static class Speeds {
         public static double flyWheelSpeed = 50.0;
 
-        public static double fakeTele = 22.0;
+        public static double fakeTele = 19.2;
     }
 
     @Config
     public static class Turret {
         public static double targetPos = 0.0;
 
-        public static double kP = 1;
+        public static double kP = 0.01;
         public static double kI = 0.0;
         public static double kD = 0.0;
     }

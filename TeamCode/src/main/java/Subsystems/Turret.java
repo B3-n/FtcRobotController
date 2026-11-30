@@ -41,14 +41,9 @@ public class Turret extends SubsystemBase {
     double flyS;
 
     public void runFlywheel(double desired) {
-        flyS = desired / 100;
+        flyS = desired / 91;
         Flywheel.set(flyS);
     }
-
-    /*@Override
-    public void periodic() {
-        realVelo = Flywheel.getCorrectedVelocity();
-    }*/
 
     public void stopFlywheel() {
         Flywheel.stopMotor();
@@ -80,6 +75,7 @@ public class Turret extends SubsystemBase {
     public void periodic() {
         turTest = Turret.getCurrentPosition() * 360 / (537.7 * 2.5);
         turrTest = out;
+        realVelo = Flywheel.getCorrectedVelocity();
     }
 
     public void stopTurret() {
