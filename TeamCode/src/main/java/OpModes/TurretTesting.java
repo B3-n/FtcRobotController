@@ -9,14 +9,17 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import Commands.AutoAim;
 import Commands.SpinSpin;
 import Commands.TurretSpin;
 import Subsystems.Turret;
+import Subsystems.Vision;
 import Utils.Constants;
 
 @TeleOp(name = "TurretTesting", group = "TeleOp")
 public class TurretTesting extends LinearOpMode {
     Turret turret;
+    Vision vision;
 
     @Override
     public void runOpMode() {
@@ -27,7 +30,10 @@ public class TurretTesting extends LinearOpMode {
         turret.initFlywheel();
         turret.initTurret();
 
-        new Trigger(() -> gamepad1.dpad_left)
+        vision = new Vision(hardwareMap);
+        vision.externalInit();
+
+        /*new Trigger(() -> gamepad1.dpad_left)
                 .whileActiveContinuous(new TurretSpin(turret))
                 .whenActive(new InstantCommand(() -> Constants.Turret.targetPos -= 1));
 
@@ -43,17 +49,20 @@ public class TurretTesting extends LinearOpMode {
 
         new Trigger(() -> gamepad1.x)
                 .whenActive(new InstantCommand(() -> Constants.Speeds.flyWheelSpeed -= 1));
+         */
+
+        new Trigger(() -> gamepad1.left_trigger > 0.1)
+                .whileActiveContinuous(new AutoAim(turret));
 
         waitForStart();
 
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
-            packet.put("TARGET RPS: ", Constants.Speeds.flyWheelSpeed);
+            packet.put("TARGET RPS: ", Constants.Speeds.startSpeed + 0.3 * Vision.aprilDistance);
             packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
-            //packet.put("Current Position: ", Turret.turTest);
-            //packet.put("Target Position: ", Constants.Turret.targetPos);
-            //packet.put("Output Power: ", Turret.turrTest);
+            packet.put("TARGET BEARING: ", Turret.turTest + Vision.aprilBearing);
+            packet.put("ACTUAL BEARING: ", Turret.turTest);
             dashboard.sendTelemetryPacket(packet);
         }
 

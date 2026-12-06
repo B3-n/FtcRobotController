@@ -6,19 +6,26 @@ import com.arcrobotics.ftclib.kinematics.wpilibkinematics.MecanumDriveKinematics
 public class Constants {
 
     @Config
+    public static class Offset {
+        public static double turretCameraOffset = 5;
+    }
+
+    @Config
     public static class Speeds {
         public static double flyWheelSpeed = 50.0;
 
         public static double fakeTele = 19.2;
+
+        public static double startSpeed = 80.0;
     }
 
     @Config
     public static class Turret {
         public static double targetPos = 0.0;
 
-        public static double kP = 0.01;
+        public static double kP = 0.0001;
         public static double kI = 0.0;
-        public static double kD = 0.0;
+        public static double kD = 0.05;
     }
 
     @Config

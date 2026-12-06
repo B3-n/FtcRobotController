@@ -60,9 +60,10 @@ public class Turret extends SubsystemBase {
     ElapsedTime tTime = new ElapsedTime();
 
     double out;
+    public static double currentTurret;
 
+    //feed it degrees
     public void spinTurret(double desired) {
-        double currentTurret = Turret.getCurrentPosition() * (2 * Math.PI) / (537.7 * 2.5);
         double desiredRad = desired * Math.PI / 180;
         out = TurretPID.calculate(desiredRad, currentTurret, tTime);
         out = out * 100;
@@ -73,6 +74,7 @@ public class Turret extends SubsystemBase {
 
     @Override
     public void periodic() {
+        currentTurret = Turret.getCurrentPosition() * (2 * Math.PI) / (537.7 * 2.5);
         turTest = Turret.getCurrentPosition() * 360 / (537.7 * 2.5);
         turrTest = out;
         realVelo = Flywheel.getCorrectedVelocity();
