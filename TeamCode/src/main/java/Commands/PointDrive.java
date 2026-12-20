@@ -72,12 +72,14 @@ public class PointDrive extends CommandBase {
         m_drive.encoderDrive(m_speed, leftFront, rightFront, leftBack, rightBack);
     }
 
-    public boolean isFinished() {
-        return m_drive.isDriveFinished() || runtime.seconds() > m_timeoutS;
-    }
-
+    @Override
     public void end(boolean interrupted) {
         m_drive.disableEncoderDrive();
+    }
+
+    @Override
+    public boolean isFinished() {
+        return m_drive.isDriveFinished() || runtime.seconds() >= m_timeoutS;
     }
 
     public void run() {}

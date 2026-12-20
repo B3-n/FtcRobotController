@@ -1,34 +1,29 @@
 package Subsystems;
 
-import android.graphics.Canvas;
 import android.util.Size;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
 
-import org.firstinspires.ftc.robotcore.external.Const;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
-import org.firstinspires.ftc.robotcore.internal.camera.calibration.CameraCalibration;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagGameDatabase;
-import org.opencv.core.Mat;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import Utils.ColourProcessor;
 import Utils.Constants;
 
-public class Vision extends SubsystemBase {
+public class LogitechVision extends SubsystemBase {
 
     HardwareMap m_hardwareMap;
     WebcamName Webcam1;
@@ -37,7 +32,7 @@ public class Vision extends SubsystemBase {
     VisionPortal visionPortal;
     static Size cameraResolution = new Size(640,480);
 
-    public Vision(HardwareMap hardwareMap) {
+    public LogitechVision(HardwareMap hardwareMap) {
         m_hardwareMap = hardwareMap;
     }
 

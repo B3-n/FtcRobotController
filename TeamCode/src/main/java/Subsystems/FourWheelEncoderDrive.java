@@ -21,9 +21,9 @@ public class FourWheelEncoderDrive extends SubsystemBase {
     private IMU imu;
     // private MecanumDriveOdometry odometry;
 
-    static final double     COUNTS_PER_MOTOR_REV    = 1440 ;    // eg: TETRIX Motor Encoder
+    static final double     COUNTS_PER_MOTOR_REV    = 537.7 ;    // eg: TETRIX Motor Encoder
     static final double     DRIVE_GEAR_REDUCTION    = 1.0 ;     // No External Gearing.
-    static final double     WHEEL_DIAMETER_INCHES   = 4.0 ;     // For figuring circumference
+    static final double     WHEEL_DIAMETER_INCHES   = 4.1 ;     // For figuring circumference
     static final double     COUNTS_PER_INCH         = (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) /
             (WHEEL_DIAMETER_INCHES * 3.1415);
 
@@ -53,11 +53,6 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         backLeft.setInverted(true);
         YEncoder.setInverted(true);
 
-        frontLeft.motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        frontRight.motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        backLeft.motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        backRight.motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-
         frontLeft.stopAndResetEncoder();
         frontRight.stopAndResetEncoder();
         backLeft.stopAndResetEncoder();
@@ -73,15 +68,20 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         backLeft.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         backRight.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
 
-        frontLeft.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        frontRight.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        backLeft.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        backRight.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
         XEncoder.stopAndResetEncoder();
         YEncoder.stopAndResetEncoder();
         XEncoder.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         YEncoder.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        frontLeft.setPositionCoefficient(0.05);
+        frontRight.setPositionCoefficient(0.05);
+        backLeft.setPositionCoefficient(0.05);
+        backRight.setPositionCoefficient(0.05);
+
+        frontLeft.setPositionTolerance(15);
+        frontRight.setPositionTolerance(15);
+        backLeft.setPositionTolerance(15);
+        backRight.setPositionTolerance(15);
     }
 
     public void initIMU() {
@@ -106,7 +106,11 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 
+    double speed;
+
     public void encoderDrive(double speed, double lfInches, double rfInches, double lbInches, double rbInches) {
+        this.speed = speed;
+
         int lfTarget;
         int rfTarget;
         int lbTarget;
@@ -128,24 +132,30 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         frontRight.setRunMode(Motor.RunMode.PositionControl);
         backLeft.setRunMode(Motor.RunMode.PositionControl);
         backRight.setRunMode(Motor.RunMode.PositionControl);
+    }
 
-        // reset the timeout time and start motion.
+    public void updateEncoderDrive() {
         frontLeft.set(Math.abs(speed));
         frontRight.set(Math.abs(speed));
         backLeft.set(Math.abs(speed));
         backRight.set(Math.abs(speed));
     }
 
+    public void periodic() {
+        updateEncoderDrive();
+    }
+
     public boolean isDriveFinished() {
-        return frontLeft.motor.isBusy() && frontRight.motor.isBusy() && backLeft.motor.isBusy() && backRight.motor.isBusy();
+        return frontLeft.atTargetPosition() && frontRight.atTargetPosition()
+                && backLeft.atTargetPosition() && backRight.atTargetPosition();
     }
 
     public void disableEncoderDrive() {
         // Stop all motion;
-        frontLeft.set(0);
-        frontRight.set(0);
-        backLeft.set(0);
-        backRight.set(0);
+        frontLeft.stopMotor();
+        frontRight.stopMotor();
+        backLeft.stopMotor();
+        backRight.stopMotor();
 
         // Turn off PositionControl
         frontLeft.setRunMode(Motor.RunMode.VelocityControl);

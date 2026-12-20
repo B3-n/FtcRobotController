@@ -65,8 +65,9 @@ public class Turret extends SubsystemBase {
     //feed it degrees
     public void spinTurret(double desired) {
         double desiredRad = desired * Math.PI / 180;
+        double error = currentTurret - desiredRad;
         out = TurretPID.calculate(desiredRad, currentTurret, tTime);
-        out = out * 100;
+        out = out + Math.copySign(Constants.Turret.kS, error);
         out = Math.min(1, out);
         out = Math.max(-1, out);
         Turret.set(out);

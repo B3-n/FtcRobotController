@@ -1,7 +1,8 @@
 package Commands;
 
+import Subsystems.LimelightVision;
 import Subsystems.Turret;
-import Subsystems.Vision;
+import Subsystems.LogitechVision;
 import Utils.Constants;
 
 import com.arcrobotics.ftclib.command.CommandBase;
@@ -15,8 +16,8 @@ public class AutoAim extends CommandBase {
 
     @Override
     public void execute() {
-        m_turret.runFlywheel(Constants.Speeds.startSpeed + 0.3 * Vision.aprilDistance);
-        m_turret.spinTurret(Turret.turTest + Vision.aprilBearing);
+        m_turret.runFlywheel(Constants.Speeds.startSpeed + 0.3 * LimelightVision.aprilDistance);
+        m_turret.spinTurret(Turret.turTest + LimelightVision.aprilBearing);
     }
 
     @Override

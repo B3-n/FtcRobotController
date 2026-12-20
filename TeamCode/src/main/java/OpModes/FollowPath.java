@@ -9,12 +9,11 @@ import Commands.PathPlanner;
 import Subsystems.PositionEstimator;
 import Commands.Telemtry;
 
-@Disabled
 @Autonomous(name = "Follow Path", group = "Autonomous")
 public class FollowPath extends CommandOpMode{
 
-    private FourWheelEncoderDrive driveSubsystem;
-    private PathPlanner pathPlanner;
+    FourWheelEncoderDrive driveSubsystem;
+    PathPlanner pathPlanner;
 
     @Override
     public void initialize() {
@@ -24,13 +23,7 @@ public class FollowPath extends CommandOpMode{
         driveSubsystem.initDriveWheels();
         driveSubsystem.initIMU();
 
-        waitForStart();
-
         pathPlanner = new PathPlanner(positionEstimator, driveSubsystem);
         schedule(pathPlanner);
-
-        while (opModeIsActive()) {
-
-        }
     }
 }

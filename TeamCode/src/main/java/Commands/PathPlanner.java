@@ -10,6 +10,7 @@ public class PathPlanner extends SequentialCommandGroup {
         addCommands(
                 /* Place movements here:
                 new PointDrive(
+                 position(positionEstimator)
                  subsystem(driveSubsystem),
                  speed(-1 to 1),
                  target(inches)(left/right),
@@ -17,8 +18,7 @@ public class PathPlanner extends SequentialCommandGroup {
                  turn(degrees),
                  timeout(seconds)
                 ) */
-
-                new PointDrive(positionEstimator, driveSubsystem, 0.1, 10, 10, 0, 40)
+                new PointDrive(positionEstimator, driveSubsystem, 0.6, 1, 2, 0, 10)
         );
     }
 }

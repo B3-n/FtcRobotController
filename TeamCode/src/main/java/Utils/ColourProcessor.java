@@ -106,12 +106,14 @@ public class ColourProcessor implements VisionProcessor, CameraStreamSource {
 
     @Config
     public static class visionDash {
-        public static int green_MaxH = 32;
+        public static int green_MinH = 18;
+        public static int green_MaxH = 35;
+
+        public static int green_MinS = 140;
         public static int green_MaxS = 255;
+
+        public static int green_MinV = 90;
         public static int green_MaxV = 255;
-        public static int green_MinH = 25;
-        public static int green_MinS = 150;
-        public static int green_MinV = 70;
 
         public static int purple_MaxH = 120;
         public static int purple_MaxS = 255;

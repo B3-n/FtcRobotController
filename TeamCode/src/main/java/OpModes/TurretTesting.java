@@ -3,23 +3,22 @@ package OpModes;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.arcrobotics.ftclib.command.CommandScheduler;
-import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.button.Trigger;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import Commands.AutoAim;
-import Commands.SpinSpin;
-import Commands.TurretSpin;
+import Subsystems.LimelightVision;
 import Subsystems.Turret;
-import Subsystems.Vision;
+import Subsystems.LogitechVision;
 import Utils.Constants;
 
 @TeleOp(name = "TurretTesting", group = "TeleOp")
 public class TurretTesting extends LinearOpMode {
     Turret turret;
-    Vision vision;
+    LimelightVision limelightVision;
 
     @Override
     public void runOpMode() {
@@ -30,8 +29,10 @@ public class TurretTesting extends LinearOpMode {
         turret.initFlywheel();
         turret.initTurret();
 
-        vision = new Vision(hardwareMap);
-        vision.externalInit();
+        limelightVision = new LimelightVision(hardwareMap);
+        limelightVision.externalInit();
+
+        CommandScheduler.getInstance().registerSubsystem(limelightVision);
 
         /*new Trigger(() -> gamepad1.dpad_left)
                 .whileActiveContinuous(new TurretSpin(turret))
@@ -59,9 +60,9 @@ public class TurretTesting extends LinearOpMode {
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
-            packet.put("TARGET RPS: ", Constants.Speeds.startSpeed + 0.3 * Vision.aprilDistance);
+            packet.put("TARGET RPS: ", Constants.Speeds.startSpeed + 0.3 * LimelightVision.aprilDistance);
             packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
-            packet.put("TARGET BEARING: ", Turret.turTest + Vision.aprilBearing);
+            packet.put("TARGET BEARING: ", Turret.turTest + LimelightVision.aprilBearing);
             packet.put("ACTUAL BEARING: ", Turret.turTest);
             dashboard.sendTelemetryPacket(packet);
         }
