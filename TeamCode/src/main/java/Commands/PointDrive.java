@@ -64,12 +64,13 @@ public class PointDrive extends CommandBase {
         double rotatedY = -x * Math.sin(heading) + y * Math.cos(heading);
 
         // Calculate individual motor powers
-        leftFront = rotatedY + rotatedX + turnD;
-        rightFront = rotatedY - rotatedX - turnD;
-        leftBack = rotatedY - rotatedX + turnD;
-        rightBack = rotatedY + rotatedX - turnD;
+        leftFront = rotatedY + rotatedX;
+        rightFront = rotatedY - rotatedX;
+        leftBack = rotatedY - rotatedX;
+        rightBack = rotatedY + rotatedX;
 
         m_drive.encoderDrive(m_speed, leftFront, rightFront, leftBack, rightBack);
+        m_drive.encoderDrive(m_speed, turnD, -turnD, turnD, -turnD);
     }
 
     @Override
