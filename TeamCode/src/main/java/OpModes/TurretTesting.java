@@ -30,6 +30,7 @@ public class TurretTesting extends LinearOpMode {
         turret = new Turret(hardwareMap);
         turret.initFlywheel();
         turret.initTurret();
+        turret.initHood();
 
         limelightVision = new LimelightVision(hardwareMap);
         limelightVision.externalInit();
@@ -64,6 +65,13 @@ public class TurretTesting extends LinearOpMode {
             packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
             packet.put("TARGET BEARING: ", Turret.turTest + LimelightVision.aprilBearing);
             packet.put("ACTUAL BEARING: ", Turret.turTest);
+            packet.put("HOOD ANGLE: ", 374 - 2.96 * LimelightVision.aprilDistance);
+            packet.put("APRIL DISTANCE: ", LimelightVision.aprilDistance);
+            packet.put("APRIL ELEVATION: ", LimelightVision.aprilElevation);
+            packet.put("APRIL RANGE: ", LimelightVision.aprilRange);
+            packet.put("X: ", LimelightVision.x);
+            packet.put("Y: ", LimelightVision.y);
+            packet.put("Z: ", LimelightVision.z);
             dashboard.sendTelemetryPacket(packet);
         }
 

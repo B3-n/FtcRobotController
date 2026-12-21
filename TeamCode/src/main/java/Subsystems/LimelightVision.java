@@ -7,6 +7,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 import java.util.List;
 
@@ -31,6 +32,8 @@ public class LimelightVision extends SubsystemBase {
     public static double aprilElevation;
     public static double aprilDistance;
 
+    public static double x, y, z;
+
     public void periodic() {
         aprilBearing = 0;
 
@@ -40,14 +43,16 @@ public class LimelightVision extends SubsystemBase {
 
             for (LLResultTypes.FiducialResult fiducial : fiducials) {
                 Pose3D targetPose = fiducial.getTargetPoseCameraSpace();
-                double x = targetPose.getPosition().x * 39.3701;
-                double y = targetPose.getPosition().y * 39.3701;
-                double z = targetPose.getPosition().z * 39.3701;
+                Position pos = targetPose.getPosition();
+
+                x = pos.x * 39.3701;
+                y = pos.y * 39.3701;
+                z = pos.z * 39.3701;
 
                 aprilRange = Math.sqrt(x * x + y * y + z * z);
                 aprilBearing = -fiducial.getTargetXDegrees() + Constants.Offset.turretCameraOffset;
-                aprilElevation = fiducial.getTargetYDegrees() + 45;
-                aprilDistance = aprilRange * Math.cos(Math.toRadians(aprilElevation));
+                aprilElevation = fiducial.getTargetYDegrees() + 10;
+                aprilDistance = Math.hypot(x, z);
             }
         }
     }
