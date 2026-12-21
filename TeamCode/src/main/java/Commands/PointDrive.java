@@ -36,25 +36,29 @@ public class PointDrive extends CommandBase {
         m_yTarget = yTarget;
         m_turnTarget = turnTarget;
         m_timeoutS = timeoutS;
+
+        addRequirements(m_drive);
     }
 
-    public double xRobotPosition, yRobotPosition, heading, x, y, turn, leftFront, rightFront, leftBack, rightBack;
-
-
+    public static double xRobotPosition, yRobotPosition, heading, x, y, turn, leftFront, rightFront, leftBack, rightBack;
 
     @Override
     public void initialize() {
-
         runtime.reset();
+        m_drive.initRaw();
 
+    }
+
+    @Override
+    public void execute() {
         heading = m_drive.getHeading();
         double[] position = m_positionEstimator.updatePosition(m_drive, heading);
         xRobotPosition = position[0];
         yRobotPosition = position[1];
 
-        x = xControl.calculate(m_xTarget, xRobotPosition, new ElapsedTime());
-        y = yControl.calculate(m_yTarget, yRobotPosition, new ElapsedTime());
-        turn = turnControl.calculate(m_turnTarget, heading, new ElapsedTime());
+        x = xControl.calculate(m_xTarget, xRobotPosition, runtime);
+        y = yControl.calculate(m_yTarget, yRobotPosition, runtime);
+        turn = turnControl.calculate(m_turnTarget, heading, runtime);
 
         double robotR = 10.75;
         double turnD = Math.toRadians(turn) * robotR;
@@ -69,18 +73,25 @@ public class PointDrive extends CommandBase {
         leftBack = rotatedY - rotatedX;
         rightBack = rotatedY + rotatedX;
 
-        m_drive.encoderDrive(m_speed, leftFront, rightFront, leftBack, rightBack);
-        m_drive.encoderDrive(m_speed, turnD, -turnD, turnD, -turnD);
+        leftFront = Math.min(leftFront, m_speed);
+        rightFront = Math.min(rightFront, m_speed);
+        leftBack = Math.min(leftBack, m_speed);
+        rightBack = Math.min(rightBack, m_speed);
+
+        m_drive.rawDrive(leftFront, rightFront, leftBack, rightBack);
+        // m_drive.encoderDrive(m_speed, turnD, -turnD, turnD, -turnD);
     }
 
     @Override
     public void end(boolean interrupted) {
-        m_drive.disableEncoderDrive();
+        m_drive.stopDrive();
     }
 
     @Override
     public boolean isFinished() {
-        return m_drive.isDriveFinished() || runtime.seconds() >= m_timeoutS;
+        double distE = Math.hypot(m_xTarget - xRobotPosition, m_yTarget - yRobotPosition);
+        double angleE = Math.abs(Math.toRadians(m_turnTarget) - heading);
+        return (distE < 0.5 && angleE < Math.toRadians(2.0)) || runtime.seconds() >= m_timeoutS;
     }
 
     public void run() {}

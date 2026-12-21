@@ -47,8 +47,7 @@ public class FourWheelEncoderDrive extends SubsystemBase {
 
         XEncoder = new Motor(m_hardwareMap, "XEncoder", Motor.GoBILDA.RPM_312);
         YEncoder = new Motor(m_hardwareMap, "YEncoder", Motor.GoBILDA.RPM_312);
-        
-        
+
         frontLeft.setInverted(true);
         backLeft.setInverted(true);
         YEncoder.setInverted(true);
@@ -141,8 +140,22 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         backRight.set(Math.abs(speed));
     }
 
-    public void periodic() {
+    /*public void periodic() {
         updateEncoderDrive();
+    }*/
+
+    public void initRaw() {
+        frontLeft.setRunMode(Motor.RunMode.RawPower);
+        frontRight.setRunMode(Motor.RunMode.RawPower);
+        backLeft.setRunMode(Motor.RunMode.RawPower);
+        backRight.setRunMode(Motor.RunMode.RawPower);
+    }
+
+    public void rawDrive(double lf, double rf, double lb, double rb) {
+        frontLeft.set(lf);
+        frontRight.set(rf);
+        backLeft.set(lb);
+        backRight.set(rb);
     }
 
     public boolean isDriveFinished() {
@@ -150,7 +163,7 @@ public class FourWheelEncoderDrive extends SubsystemBase {
                 && backLeft.atTargetPosition() && backRight.atTargetPosition();
     }
 
-    public void disableEncoderDrive() {
+    public void stopDrive() {
         // Stop all motion;
         frontLeft.stopMotor();
         frontRight.stopMotor();

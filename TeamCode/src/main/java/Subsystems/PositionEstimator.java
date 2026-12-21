@@ -11,6 +11,8 @@ public class PositionEstimator {
     double yPosition;
     double m_angle;
 
+    public static double telemetryX, telemetryY;
+
     public double[] updatePosition(FourWheelEncoderDrive driveSubsystem, double angle) {
         m_driveSubsystem = driveSubsystem;
         m_angle = angle;
@@ -33,6 +35,9 @@ public class PositionEstimator {
 
         double[] position;
         position = new double[2];
+
+        telemetryX = xPosition;
+        telemetryY = yPosition;
 
         position[0] = xPosition;
         position[1] = yPosition;
