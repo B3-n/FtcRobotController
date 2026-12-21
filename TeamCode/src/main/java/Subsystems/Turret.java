@@ -5,6 +5,9 @@ import com.arcrobotics.ftclib.hardware.motors.MotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import com.qualcomm.robotcore.hardware.Servo;
+
+
 import org.opencv.video.TrackerNano_Params;
 
 import OpModes.TurretTesting;
@@ -15,6 +18,8 @@ public class Turret extends SubsystemBase {
     Motor Flywheel;
 
     Motor Turret;
+
+    Servo Hood;
 
     HardwareMap m_hardwareMap;
 
@@ -71,6 +76,16 @@ public class Turret extends SubsystemBase {
         out = Math.min(1, out);
         out = Math.max(-1, out);
         Turret.set(out);
+    }
+
+    public void initHood() {
+        Hood = m_hardwareMap.get(Servo.class, "Hood");
+    }
+
+    //feed it degrees
+    public void spintHood(double desired) {
+        double desiredPosition = desired / 300.0;
+        Hood.setPosition(desiredPosition);
     }
 
     @Override
