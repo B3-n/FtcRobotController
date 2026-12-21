@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.arcrobotics.ftclib.command.CommandScheduler;
 import com.arcrobotics.ftclib.command.button.Trigger;
+import com.arcrobotics.ftclib.command.InstantCommand;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -14,6 +15,7 @@ import Subsystems.LimelightVision;
 import Subsystems.Turret;
 import Subsystems.LogitechVision;
 import Utils.Constants;
+import Commands.*;
 
 @TeleOp(name = "TurretTesting", group = "TeleOp")
 public class TurretTesting extends LinearOpMode {
@@ -35,15 +37,13 @@ public class TurretTesting extends LinearOpMode {
         CommandScheduler.getInstance().registerSubsystem(limelightVision);
 
         /*new Trigger(() -> gamepad1.dpad_left)
-                .whileActiveContinuous(new TurretSpin(turret))
                 .whenActive(new InstantCommand(() -> Constants.Turret.targetPos -= 1));
 
         new Trigger(() -> gamepad1.dpad_right)
-                .whileActiveContinuous(new TurretSpin(turret))
                 .whenActive(new InstantCommand(() -> Constants.Turret.targetPos += 1));
 
         new Trigger(() -> gamepad1.right_trigger > 0.1)
-                .whileActiveContinuous(new SpinSpin(turret));
+                .whileActiveContinuous(new TurretSpin(turret));
 
         new Trigger(() -> gamepad1.y)
                 .whenActive(new InstantCommand(() -> Constants.Speeds.flyWheelSpeed += 1));

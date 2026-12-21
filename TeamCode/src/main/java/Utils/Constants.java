@@ -23,10 +23,10 @@ public class Constants {
     public static class Turret {
         public static double targetPos = 0.0;
 
-        public static double kP = 1.5;
+        public static double kP = 0.6;
         public static double kI = 0.0;
         public static double kD = 0.02;
-        public static double kS = 0.1;
+        public static double kS = 0.0;
     }
 
     @Config
