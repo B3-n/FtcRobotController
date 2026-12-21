@@ -24,6 +24,10 @@ public class Telemtry {
     public void telemetryCall() {
         telemetry.addData("xPosition", m_xRobotPosition);
         telemetry.addData("yPosition", m_yRobotPosition);
+        telemetry.addData("lfPower", m_leftFront);
+        telemetry.addData("rfPower", m_rightFront);
+        telemetry.addData("lbPower", m_leftBack);
+        telemetry.addData("rbPower", m_rightBack);
         telemetry.update();
     }
 }

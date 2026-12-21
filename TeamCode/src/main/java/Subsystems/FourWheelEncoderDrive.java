@@ -50,6 +50,7 @@ public class FourWheelEncoderDrive extends SubsystemBase {
 
         frontLeft.setInverted(true);
         backLeft.setInverted(true);
+        XEncoder.setInverted(true);
         YEncoder.setInverted(true);
 
         frontLeft.stopAndResetEncoder();

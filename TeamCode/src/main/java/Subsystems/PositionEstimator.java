@@ -21,14 +21,14 @@ public class PositionEstimator {
         m_angle /= 360;
         m_angle *= 2 * Math.PI;
 
-        double xDistance  = m_driveSubsystem.XEncoder.getCurrentPosition();
-        double yDistance = m_driveSubsystem.YEncoder.getCurrentPosition();
-
-        prevXEncoder = xDistance;
-        prevYEncoder = yDistance;
+        double currentXDistance = m_driveSubsystem.XEncoder.getCurrentPosition();
+        double currentYDistance = m_driveSubsystem.YEncoder.getCurrentPosition();
         
-        xDistance /= ENCODER_COUNTS_PER_INCH;
-        yDistance /= ENCODER_COUNTS_PER_INCH;
+        double xDistance = (currentXDistance - prevXEncoder) / ENCODER_COUNTS_PER_INCH;
+        double yDistance = (currentYDistance - prevYEncoder) / ENCODER_COUNTS_PER_INCH;
+
+        prevXEncoder = currentXDistance;
+        prevYEncoder = currentYDistance;
 
         xPosition += yDistance * Math.cos(m_angle) + xDistance * Math.cos(m_angle - Math.PI / 2);
         yPosition += yDistance * Math.sin(m_angle) + xDistance * Math.sin(m_angle - Math.PI / 2);

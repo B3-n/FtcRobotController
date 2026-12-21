@@ -1,5 +1,7 @@
 package OpModes;
 
+import android.graphics.Point;
+
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.arcrobotics.ftclib.command.CommandScheduler;
@@ -41,7 +43,7 @@ public class FollowPath extends CommandOpMode{
     public void run() {
         super.run();
 
-        Telemtry telemtry = new Telemtry(telemetry, PositionEstimator.telemetryX, PositionEstimator.telemetryY, 0,0,0,0,0,0,0,0);
+        Telemtry telemtry = new Telemtry(telemetry, PositionEstimator.telemetryX, PositionEstimator.telemetryY, 0,0,0,0, PointDrive.lfone,PointDrive.rfone,PointDrive.lbone,PointDrive.rbone);
         telemtry.telemetryCall();
     }
 }

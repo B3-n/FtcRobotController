@@ -18,7 +18,7 @@ public class PathPlanner extends SequentialCommandGroup {
                  turn(degrees),
                  timeout(seconds)
                 ) */
-                new PointDrive(positionEstimator, driveSubsystem, 1, 0, 5, 0, 5)
+                new PointDrive(positionEstimator, driveSubsystem, 1, 5, 5, 0, 5)
         );
     }
 }

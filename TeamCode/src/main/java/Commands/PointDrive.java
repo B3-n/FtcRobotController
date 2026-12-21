@@ -41,12 +41,12 @@ public class PointDrive extends CommandBase {
     }
 
     public static double xRobotPosition, yRobotPosition, heading, x, y, turn, leftFront, rightFront, leftBack, rightBack;
+    public static double lfone, rfone, lbone, rbone;
 
     @Override
     public void initialize() {
         runtime.reset();
         m_drive.initRaw();
-
     }
 
     @Override
@@ -77,6 +77,16 @@ public class PointDrive extends CommandBase {
         rightFront = Math.min(rightFront, m_speed);
         leftBack = Math.min(leftBack, m_speed);
         rightBack = Math.min(rightBack, m_speed);
+
+        leftFront = Math.max(leftFront, -m_speed);
+        rightFront = Math.max(rightFront, -m_speed);
+        leftBack = Math.max(leftBack, -m_speed);
+        rightBack = Math.max(rightBack, -m_speed);
+
+        lfone = leftFront;
+        rfone = rightFront;
+        lbone = leftBack;
+        rbone = rightBack;
 
         m_drive.rawDrive(leftFront, rightFront, leftBack, rightBack);
         // m_drive.encoderDrive(m_speed, turnD, -turnD, turnD, -turnD);
