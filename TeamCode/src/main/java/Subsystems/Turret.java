@@ -83,7 +83,7 @@ public class Turret extends SubsystemBase {
     }
 
     //feed it degrees
-    public void spintHood(double desired) {
+    public void spinHood(double desired) {
         double desiredPosition = desired / 300.0;
         Hood.setPosition(desiredPosition);
     }
