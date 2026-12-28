@@ -8,6 +8,7 @@ public class Constants {
     @Config
     public static class Offset {
         public static double turretCameraOffset = 5;
+        public static double CameraPitch = 10;
     }
 
     @Config
