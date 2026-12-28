@@ -70,8 +70,8 @@ public class FourWheelEncoderDrive extends SubsystemBase {
 
         XEncoder.stopAndResetEncoder();
         YEncoder.stopAndResetEncoder();
-        XEncoder.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        YEncoder.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        XEncoder.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        YEncoder.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         frontLeft.setPositionCoefficient(0.05);
         frontRight.setPositionCoefficient(0.05);
