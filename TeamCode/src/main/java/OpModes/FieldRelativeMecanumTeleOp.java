@@ -1,0 +1,91 @@
+package OpModes;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
+import Subsystems.FourWheelEncoderDrive;
+
+@TeleOp(name = "Field Centric Teleop", group = "TeleOp")
+public class FieldRelativeMecanumTeleOp extends OpMode {
+
+    private FourWheelEncoderDrive driveSubsystem;
+
+    @Override
+    public void init() {
+        driveSubsystem = new FourWheelEncoderDrive(hardwareMap);
+        driveSubsystem.initDriveWheels();
+        driveSubsystem.initIMU();
+        driveSubsystem.initRaw();
+    }
+
+    @Override
+    public void loop() {
+        telemetry.addLine("Press A to reset Yaw");
+        telemetry.addLine("Hold left bumper to drive robot-relative");
+        telemetry.addLine("Left stick: move | Right stick X: rotate");
+
+        if (gamepad1.a) {
+            driveSubsystem.resetYaw();
+        }
+
+        double forward = -gamepad1.left_stick_y;
+        double right = gamepad1.left_stick_x;
+        double rotate = gamepad1.right_stick_x;
+        double intakePower = Math.abs(gamepad1.right_stick_y);
+        if (intakePower < 0.2)
+          intakePower = 0.0;
+
+        if (gamepad1.left_bumper) {
+            driveRobotRelative(forward, right, rotate);
+        } else {
+            driveFieldRelative(forward, right, rotate);
+        }
+
+        // Example intake control on the shared XEncoder port (open-loop)
+        driveSubsystem.setIntake(intakePower);
+    }
+
+    @Override
+    public void stop() {
+        driveSubsystem.rawStop();
+        driveSubsystem.setIntake(0.0);
+    }
+
+    private void driveFieldRelative(double forward, double right, double rotate) {
+        double theta = Math.atan2(forward, right);
+        double r = Math.hypot(right, forward);
+
+        double yaw = driveSubsystem.getHeading();
+        theta = AngleUnit.normalizeRadians(theta - yaw);
+
+        double newForward = r * Math.sin(theta);
+        double newRight = r * Math.cos(theta);
+
+        driveRobotRelative(newForward, newRight, rotate);
+    }
+
+    private void driveRobotRelative(double forward, double right, double rotate) {
+        double frontLeftPower  = forward + right + rotate;
+        double frontRightPower = forward - right - rotate;
+        double backRightPower  = forward + right - rotate;
+        double backLeftPower   = forward - right + rotate;
+
+        double maxPower = 1.0;
+        double maxSpeed = 1.0;
+
+        maxPower = Math.max(maxPower, Math.abs(frontLeftPower));
+        maxPower = Math.max(maxPower, Math.abs(frontRightPower));
+        maxPower = Math.max(maxPower, Math.abs(backRightPower));
+        maxPower = Math.max(maxPower, Math.abs(backLeftPower));
+
+        double scale = maxSpeed / maxPower;
+        driveSubsystem.rawDrive(
+                frontLeftPower * scale,
+                frontRightPower * scale,
+                backLeftPower * scale,
+                backRightPower * scale
+        );
+    }
+}
