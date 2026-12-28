@@ -164,6 +164,13 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         backRight.set(rb);
     }
 
+    public void rawStop() {
+        frontLeft.set(0);
+        frontRight.set(0);
+        backLeft.set(0);
+        backRight.set(0);
+    }
+
     public boolean isDriveFinished() {
         return frontLeft.atTargetPosition() && frontRight.atTargetPosition()
                 && backLeft.atTargetPosition() && backRight.atTargetPosition();
