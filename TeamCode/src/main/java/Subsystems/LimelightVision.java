@@ -6,6 +6,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
@@ -41,19 +42,33 @@ public class LimelightVision extends SubsystemBase {
         if (result != null && result.isValid()) {
             List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
 
+
+            LLResultTypes.FiducialResult bestFiducial = null;
+            double closest = Double.POSITIVE_INFINITY;
             for (LLResultTypes.FiducialResult fiducial : fiducials) {
                 Pose3D targetPose = fiducial.getTargetPoseCameraSpace();
                 Position pos = targetPose.getPosition();
-
-                x = pos.x * 39.3701;
-                y = pos.y * 39.3701;
-                z = pos.z * 39.3701;
-
-                aprilRange = Math.sqrt(x * x + y * y + z * z);
-                aprilBearing = -fiducial.getTargetXDegrees() + Constants.Offset.turretCameraOffset;
-                aprilElevation = fiducial.getTargetYDegrees() + 10;
-                aprilDistance = Math.hypot(x, z);
+                double range = Math.hypot(Math.hypot(pos.x,pos.y),pos.z);
+                if (range < closest) {
+                    closest = range;
+                    bestFiducial = fiducial;
+                }
             }
+            
+            Pose3D targetPose = bestFiducial.getTargetPoseCameraSpace();
+            Position pos = targetPose.getPosition();
+            
+            x = DistanceUnit.METER.toInches(pos.x);
+            y = DistanceUnit.METER.toInches(pos.y);
+            z = DistanceUnit.METER.toInches(pos.z); 
+
+            aprilRange = Math.hypot(Math.hypot(x,y),z);
+            aprilBearing = -bestFiducial.getTargetXDegrees() + Constants.Offset.turretCameraOffset;
+            aprilElevation = bestFiducial.getTargetYDegrees() + Constants.Offset.cameraPitch;
+
+            double realZ = -y * Math.sin(Math.toRadians(Constants.Offset.cameraPitch)) + z * Math.cos(Math.toRadians(Constants.Offset.cameraPitch));
+            aprilDistance = Math.hypot(x, realZ);
+        
         }
     }
 }
