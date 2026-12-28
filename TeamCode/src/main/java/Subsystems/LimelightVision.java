@@ -64,9 +64,9 @@ public class LimelightVision extends SubsystemBase {
 
             aprilRange = Math.hypot(Math.hypot(x,y),z);
             aprilBearing = -bestFiducial.getTargetXDegrees() + Constants.Offset.turretCameraOffset;
-            aprilElevation = bestFiducial.getTargetYDegrees() + Constants.Offset.cameraPitch;
+            aprilElevation = bestFiducial.getTargetYDegrees() + Constants.Offset.CameraPitch;
 
-            double realZ = -y * Math.sin(Math.toRadians(Constants.Offset.cameraPitch)) + z * Math.cos(Math.toRadians(Constants.Offset.CameraPitch));
+            double realZ = -y * Math.sin(Math.toRadians(Constants.Offset.CameraPitch)) + z * Math.cos(Math.toRadians(Constants.Offset.CameraPitch));
             aprilDistance = Math.hypot(x, realZ);
         
         }
