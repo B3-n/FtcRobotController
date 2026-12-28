@@ -94,6 +94,10 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         imu.initialize(parameters);
     }
 
+    public void resetYaw() {
+        this.imu.resetYaw();
+    }
+
     // Failed to set up Odometry
     /*public void odometrySetup() {
         // Adjust these numbers based on wheel diameter and motor gear ratio
