@@ -16,6 +16,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 public class FourWheelEncoderDrive extends SubsystemBase {
 
     Motor frontLeft, backLeft, frontRight, backRight;
+    //Note that XEncoder has the intake motor but the x deadwheel
     Motor XEncoder, YEncoder;
     // MotorEx.Encoder frontLeft_encoder, backLeft_encoder, frontRight_encoder, backRight_encoder;
     private IMU imu;
@@ -164,6 +165,10 @@ public class FourWheelEncoderDrive extends SubsystemBase {
                 && backLeft.atTargetPosition() && backRight.atTargetPosition();
     }
 
+    public void setIntake(double speed) {
+        XEncoder.motor.setPower(speed);
+    }
+
     public void stopDrive() {
         // Stop all motion;
         frontLeft.stopMotor();
@@ -176,5 +181,6 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         frontRight.setRunMode(Motor.RunMode.VelocityControl);
         backLeft.setRunMode(Motor.RunMode.VelocityControl);
         backRight.setRunMode(Motor.RunMode.VelocityControl);
+        
     }
 }
