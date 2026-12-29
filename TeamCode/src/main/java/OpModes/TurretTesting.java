@@ -61,6 +61,7 @@ public class TurretTesting extends LinearOpMode {
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
+            packet.put("Detections", LimelightVision.detections);
             packet.put("TARGET RPS: ", Constants.Speeds.startSpeed + 0.3 * LimelightVision.aprilDistance);
             packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
             packet.put("TARGET BEARING: ", Turret.turTest + LimelightVision.aprilBearing);
