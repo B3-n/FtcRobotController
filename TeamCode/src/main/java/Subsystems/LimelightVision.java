@@ -10,9 +10,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-
 import java.util.List;
 
 import Utils.Constants;
@@ -39,6 +36,7 @@ public class LimelightVision extends SubsystemBase {
     public static double aprilBearing;
     public static double aprilElevation;
     public static double aprilDistance;
+    public static int detections;
 
     public static double x, y, z;
 
@@ -52,7 +50,7 @@ public class LimelightVision extends SubsystemBase {
 
             LLResultTypes.FiducialResult bestFiducial = null;
             double closest = Double.POSITIVE_INFINITY;
-            int detections = 0;
+            detections = 0;
             for (LLResultTypes.FiducialResult fiducial : fiducials) {
                 Pose3D targetPose = fiducial.getTargetPoseCameraSpace();
                 Position pos = targetPose.getPosition();
@@ -64,9 +62,6 @@ public class LimelightVision extends SubsystemBase {
                 detections++;
             }
 
-            TelemetryPacket packet = new TelemetryPacket();
-            packet.put("April tag detections", detections);
-            dashboard.sendTelemetryPacket(packet);
             
             
             Pose3D targetPose = bestFiducial.getTargetPoseCameraSpace();
