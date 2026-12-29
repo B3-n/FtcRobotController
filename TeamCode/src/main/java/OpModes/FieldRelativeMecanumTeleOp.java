@@ -11,6 +11,9 @@ import Subsystems.FourWheelEncoderDrive;
 public class FieldRelativeMecanumTeleOp extends OpMode {
 
     private FourWheelEncoderDrive driveSubsystem;
+    Turret turret;
+    LimelightVision limelightVision;
+
 
     @Override
     public void init() {
@@ -18,10 +21,25 @@ public class FieldRelativeMecanumTeleOp extends OpMode {
         driveSubsystem.initDriveWheels();
         driveSubsystem.initIMU();
         driveSubsystem.initRaw();
+
+        turret = new Turret(hardwareMap);
+        turret.initFlywheel();
+        turret.initTurret();
+        turret.initHood();
+
+        limelightVision = new LimelightVision(hardwareMap);
+        limelightVision.externalInit();
+
+        CommandScheduler.getInstance().registerSubsystem(limelightVision);
+        new Trigger(() -> gamepad1.left_trigger > 0.1)
+                .whileActiveContinuous(new AutoAim(turret));
+
     }
 
     @Override
     public void loop() {
+        CommandScheduler.getInstance().run();
+        
         telemetry.addLine("Press A to reset Yaw");
         telemetry.addLine("Hold left bumper to drive robot-relative");
         telemetry.addLine("Left stick: move | Right stick X: rotate");
@@ -51,6 +69,7 @@ public class FieldRelativeMecanumTeleOp extends OpMode {
     public void stop() {
         driveSubsystem.rawStop();
         driveSubsystem.setIntake(0.0);
+        CommandScheduler.getInstance().reset();
     }
 
     private void driveFieldRelative(double forward, double right, double rotate) {
