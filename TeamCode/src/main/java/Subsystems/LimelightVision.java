@@ -26,6 +26,9 @@ public class LimelightVision extends SubsystemBase {
     }
 
     public void externalInit() {
+        
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+
         limelight = m_hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(0);
         limelight.start();
