@@ -46,7 +46,7 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         backLeft = new Motor(m_hardwareMap, "BackLeft", Motor.GoBILDA.RPM_312);
         backRight = new Motor(m_hardwareMap, "BackRight", Motor.GoBILDA.RPM_312);
 
-        XEncoder = new Motor(m_hardwareMap, "XEncoder", Motor.GoBILDA.RPM_312);
+        XEncoder = new Motor(m_hardwareMap, "XEncoder", Motor.GoBILDA.RPM_1150);
         YEncoder = new Motor(m_hardwareMap, "YEncoder", Motor.GoBILDA.RPM_312);
 
         frontLeft.setInverted(true);
