@@ -69,8 +69,8 @@ public class FieldRelativeMecanumTeleOp extends OpMode {
         double forward = -gamepad1.left_stick_y;
         double right = gamepad1.left_stick_x;
         double rotate = gamepad1.right_stick_x;
-        double intakePower = Math.abs(gamepad1.right_stick_y);
-        if (intakePower < 0.2)
+        double intakePower = gamepad1.right_stick_y;
+        if (Math.abs(intakePower) < 0.2)
           intakePower = 0.0;
 
         if (gamepad1.left_bumper) {
