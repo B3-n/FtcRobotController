@@ -28,6 +28,8 @@ public class TurretTesting extends LinearOpMode {
     public void runOpMode() {
 
         FtcDashboard dashboard = FtcDashboard.getInstance();
+        driveSubsystem = new FourWheelEncoderDrive(hardwareMap);
+        driveSubsystem.initIMU();
 
         turret = new Turret(hardwareMap);
         turret.initFlywheel();
