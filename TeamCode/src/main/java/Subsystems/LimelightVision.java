@@ -40,7 +40,7 @@ public class LimelightVision extends SubsystemBase {
     public static double x, y, z;
 
     public static Pose3D botPoseMT2;
-    public static double robotFieldXInches, robotFieldYInches;
+    public static double robotFieldXInches, robotFieldYInches,robotHeadingDeg;
 
     public void periodic() {
         aprilBearing = 0;
