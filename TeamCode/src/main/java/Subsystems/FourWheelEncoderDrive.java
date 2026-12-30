@@ -177,7 +177,7 @@ public class FourWheelEncoderDrive extends SubsystemBase {
     }
 
     public void setIntake(double speed) {
-        XEncoder.motor.setPower(speed);
+        XEncoder.motor.setPower(-speed);
     }
 
     public void stopDrive() {
