@@ -13,6 +13,18 @@ public class PositionEstimator {
 
     public static double telemetryX, telemetryY;
 
+    public void setPosition(double x, double y,FourWheelEncoderDrive driveSubsystem) {
+        xPosition = x;
+        yPosition = y;
+        telemetryX = x;
+        telemetryY = y;
+
+        if (driveSubsystem != null) {
+            prevXEncoder = driveSubsystem.XEncoder.getCurrentPosition();
+            prevYEncoder = driveSubsystem.YEncoder.getCurrentPosition();
+        }
+    }
+
     public double[] updatePosition(FourWheelEncoderDrive driveSubsystem, double angle) {
         m_driveSubsystem = driveSubsystem;
         m_angle = angle;
