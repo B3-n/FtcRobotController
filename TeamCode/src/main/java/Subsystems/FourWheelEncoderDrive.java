@@ -111,6 +111,9 @@ public class FourWheelEncoderDrive extends SubsystemBase {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 
+    public double getHeadingDegrees() {
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+    }
     double speed;
 
     public void encoderDrive(double speed, double lfInches, double rfInches, double lbInches, double rbInches) {
