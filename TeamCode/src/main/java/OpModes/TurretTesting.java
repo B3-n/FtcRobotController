@@ -65,6 +65,8 @@ public class TurretTesting extends LinearOpMode {
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
+            packet.put("Yaw deg", driveSubsystem.getHeadingDegrees());
+            packet.put("MT2 null?", LimelightVision.botPoseMT2 == null);
             packet.put("Bot x from tags", LimelightVision.robotFieldXInches);
             packet.put("Bot y from tags", LimelightVision.robotFieldYInches);
             packet.put("Detections", LimelightVision.detections);
