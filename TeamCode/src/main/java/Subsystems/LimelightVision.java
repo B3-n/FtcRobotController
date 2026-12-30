@@ -10,6 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
+import java.util.function.DoubleSupplier;
 import java.util.List;
 
 import Utils.Constants;
@@ -17,9 +18,11 @@ import Utils.Constants;
 public class LimelightVision extends SubsystemBase {
     HardwareMap m_hardwareMap;
     Limelight3A limelight;
+    DoubleSupplier yawSupplier;
 
-    public LimelightVision(HardwareMap hardwareMap) {
+    public LimelightVision(HardwareMap hardwareMap, DoubleSupplier yawSupplier) {
         m_hardwareMap = hardwareMap;
+        this.yawSupplier = yawSupplier;
     }
 
     public void externalInit() {
@@ -36,17 +39,30 @@ public class LimelightVision extends SubsystemBase {
 
     public static double x, y, z;
 
+    public static Pose3D botPoseMT2;
+    public static double robotFieldXInches, robotFieldYInches,
+
     public void periodic() {
         aprilBearing = 0;
-
+        detections = 0;
+        if (yawSupplier != null) {
+            limelight.updateRobotOrientation(yawSupplier.getAsDouble());
+        }
+        
         LLResult result = limelight.getLatestResult();
         if (result != null && result.isValid()) {
+            Pose3D mt2 = result.getBotpose_MT2();
+            if (mt2 != null) {
+                botPoseMT2 = mt2;
+                robotFieldXInches = DistanceUnit.METER.toInches(mt2.getPosition().x);
+                robotFieldYInches = DistanceUnit.METER.toInches(mt2.getPosition().y);
+                robotHeadingDeg = mt2.getOrientation().getYaw();
+            }
+
+            
             List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
-
-
             LLResultTypes.FiducialResult bestFiducial = null;
             double closest = Double.POSITIVE_INFINITY;
-            detections = 0;
             for (LLResultTypes.FiducialResult fiducial : fiducials) {
                 Pose3D targetPose = fiducial.getTargetPoseCameraSpace();
                 Position pos = targetPose.getPosition();
