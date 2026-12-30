@@ -16,11 +16,13 @@ import Subsystems.Turret;
 import Subsystems.LogitechVision;
 import Utils.Constants;
 import Commands.*;
+import Subsystems.FourWheelEncoderDrive;
 
 @TeleOp(name = "TurretTesting", group = "TeleOp")
 public class TurretTesting extends LinearOpMode {
     Turret turret;
     LimelightVision limelightVision;
+    private FourWheelEncoderDrive driveSubsystem;
 
     @Override
     public void runOpMode() {
@@ -32,7 +34,7 @@ public class TurretTesting extends LinearOpMode {
         turret.initTurret();
         turret.initHood();
 
-        limelightVision = new LimelightVision(hardwareMap);
+        limelightVision = new LimelightVision(hardwareMap, () -> driveSubsystem.getHeadingDegrees());
         limelightVision.externalInit();
 
         CommandScheduler.getInstance().registerSubsystem(limelightVision);
@@ -61,6 +63,8 @@ public class TurretTesting extends LinearOpMode {
         while (opModeIsActive()) {
             CommandScheduler.getInstance().run();
             TelemetryPacket packet = new TelemetryPacket();
+            packet.put("Bot x from tags", LimelightVision.robotFieldXInches);
+            packet.put("Bot y from tags", LimelightVision.robotFieldYInches);
             packet.put("Detections", LimelightVision.detections);
             packet.put("TARGET RPS: ", Constants.Speeds.startSpeed + 0.3 * LimelightVision.aprilDistance);
             packet.put("ACTUAL RPS: ", Turret.realVelo/Constants.Speeds.fakeTele);
