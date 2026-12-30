@@ -14,16 +14,23 @@ import Utils.Constants;
 import Commands.*;
 
 
+
+
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
+
 import Subsystems.FourWheelEncoderDrive;
+
 
 @TeleOp(name = "Field Centric Teleop", group = "TeleOp")
 public class FieldRelativeMecanumTeleOp extends OpMode {
 
+
     private FourWheelEncoderDrive driveSubsystem;
     Turret turret;
     LimelightVision limelightVision;
+
+
 
 
     @Override
@@ -38,7 +45,7 @@ public class FieldRelativeMecanumTeleOp extends OpMode {
         turret.initTurret();
         turret.initHood();
 
-        limelightVision = new LimelightVision(hardwareMap);
+        limelightVision = new LimelightVision(hardwareMap, () -> driveSubsystem.getHeadingDegrees());
         limelightVision.externalInit();
 
         CommandScheduler.getInstance().registerSubsystem(limelightVision);
