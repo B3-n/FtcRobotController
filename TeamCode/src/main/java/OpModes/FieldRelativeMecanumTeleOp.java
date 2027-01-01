@@ -70,9 +70,17 @@ public class FieldRelativeMecanumTeleOp extends OpMode {
         double right = gamepad1.left_stick_x;
         double rotate = gamepad1.right_stick_x;
         double intakePower = gamepad1.right_stick_y;
-        if (Math.abs(intakePower) < 0.2)
-          intakePower = 0.0;
 
+        double k = 0.7;
+        double scale = Math.exp(k) - 1.0;
+        
+        if (Math.abs(intakePower) < 0.05) { // deadzone
+            intakePower = 0.0;
+        } else {
+            double sign = Math.signum(intakePower);
+            intakePower = sign * ((Math.exp(k * Math.abs(intakePower)) - 1.0) / scale);
+        }
+        
         if (gamepad1.left_bumper) {
             driveRobotRelative(forward, right, rotate);
         } else {
