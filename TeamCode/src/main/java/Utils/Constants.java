@@ -14,6 +14,13 @@ public class Constants {
     }
 
     @Config
+    public static class Tuning {
+        public static double dFlywheel = 0.3;
+        public static double dHood = -2.96;
+        public static double hoodZero = 374;
+    }
+
+    @Config
     public static class Speeds {
         public static double flyWheelSpeed = 50.0;
 
