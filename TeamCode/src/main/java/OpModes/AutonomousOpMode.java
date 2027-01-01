@@ -23,7 +23,7 @@ import Utils.Constants;
 public class AutonomousOpMode extends CommandOpMode{
 
     FourWheelEncoderDrive driveSubsystem;
-    PathPlanner pathPlanner;
+    AutonomousDrive pathPlanner;
     FtcDashboard dashboard;
 
     @Override
