@@ -16,9 +16,9 @@ public class AutoAim extends CommandBase {
 
     @Override
     public void execute() {
-        m_turret.runFlywheel(Constants.Speeds.startSpeed + 0.3 * LimelightVision.aprilDistance);
+        m_turret.runFlywheel(Constants.Speeds.startSpeed + Constants.Tuning.dFlywheel * LimelightVision.aprilDistance);
         m_turret.spinTurret(Turret.turTest + LimelightVision.aprilBearing);
-        m_turret.spinHood(374 - 2.96 * LimelightVision.aprilDistance);
+        m_turret.spinHood(Constants.Tuning.hoodZero + Constants.Tuning.dHood * LimelightVision.aprilDistance);
     }
 
     @Override
