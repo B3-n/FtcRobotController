@@ -9,7 +9,7 @@ public class Constants {
     public static class Offset {
         public static double turretCameraOffset = 0;
         public static double CameraPitch = 63;
-        public static double mimimumTurretBearing = 0;
+        public static double minimumTurretBearing = 0;
         public static double maximumTurretBearing = 326;
     }
 
